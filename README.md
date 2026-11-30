@@ -57,10 +57,6 @@ See [Database transactions](docs/database-transactions.md) for how a handler sta
 Demo/
 ├── Program.cs                                 # Composition root
 ├── Application/                               # Use cases (vertical slices)
-│   ├── Util/
-│   │   └── Validation/
-│   │       ├── InputValidationException.cs    # Thrown by validators
-│   │       └── ValidationExtensions.cs        # DataAnnotations helpers
 │   ├── Home/
 │   │   └── HomeHandler.cs
 │   └── Users/
@@ -89,6 +85,9 @@ Demo/
 │           ├── DeleteUserHandler.cs
 │           └── DeleteUserRepository.cs
 ├── Infrastructure/                            # Technical adapters
+│   ├── Validation/
+│   │   ├── InputValidationException.cs        # Thrown by validators
+│   │   └── ValidationExtensions.cs            # DataAnnotations helpers
 │   ├── Exceptions/
 │   │   ├── ValidationExceptionHandler.cs      # 400 Problem Details
 │   │   └── ErrorExceptionHandler.cs           # 500 Problem Details

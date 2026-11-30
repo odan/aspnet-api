@@ -1,6 +1,6 @@
 namespace Demo.Application.Users.UpdateUser;
 
-using Demo.Application.Util.Validation;
+using Demo.Infrastructure.Validation;
 
 public sealed class UpdateUserValidator(UpdateUserRepository repository)
 {

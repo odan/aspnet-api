@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Demo.Application.Util.Validation;
+namespace Demo.Infrastructure.Validation;
 
 public sealed class InputValidationException : Exception
 {

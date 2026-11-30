@@ -1,6 +1,6 @@
 namespace Demo.Application.Users.CreateUser;
 
-using Demo.Application.Util.Validation;
+using Demo.Infrastructure.Validation;
 
 public sealed class CreateUserValidator(
     CreateUserRepository repository,
