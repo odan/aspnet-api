@@ -19,7 +19,6 @@ public static class CreateUserHandler
 
         try
         {
-            // Todo: Map request to repository parameter object
             var userId = await repository.InsertUser(
                 request.Username,
                 request.Email,
