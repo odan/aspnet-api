@@ -42,16 +42,11 @@ public static class ServiceExtensions
         return services;
     }
 
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
         ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
 
-        var connectionString = configuration.GetConnectionString("Default")
-            ?? throw new InvalidOperationException("Missing connection string 'Default'.");
-
-        services.AddScoped(_ => new NpgsqlConnection(connectionString));
+        services.AddScoped<NpgsqlConnection>(CreateNpgsqlConnection);
         services.AddScoped<IDbConnection>(serviceProvider =>
             serviceProvider.GetRequiredService<NpgsqlConnection>());
         services.AddScoped(_ => new PostgresCompiler());
@@ -149,5 +144,14 @@ public static class ServiceExtensions
         });
 
         return services;
+    }
+
+    private static NpgsqlConnection CreateNpgsqlConnection(IServiceProvider serviceProvider)
+    {
+        var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+        var connectionString = configuration.GetConnectionString("Default")
+            ?? throw new InvalidOperationException("Missing connection string 'Default'.");
+
+        return new NpgsqlConnection(connectionString);
     }
 }

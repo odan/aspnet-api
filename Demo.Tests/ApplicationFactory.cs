@@ -2,14 +2,11 @@ namespace Demo.Tests;
 
 using System;
 
-using DotNetEnv;
-using DotNetEnv.Configuration;
-
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Time.Testing;
 
@@ -17,12 +14,19 @@ using Serilog;
 using Serilog.Extensions.Logging;
 using Serilog.Sinks.InMemory;
 
+using DotNetEnv;
+using DotNetEnv.Configuration;
+
+using Testcontainers.PostgreSql;
+
 // https://github.com/dotnet/AspNetCore.Docs.Samples/blob/main/test/integration-tests/8.x/IntegrationTestsSample/tests/RazorPagesProject.Tests/CustomWebApplicationFactory.cs
 
 public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
 {
     private const string TestApiKey = "test-api-key";
 
+    private static PostgreSqlContainer? _postgres;
+    private static readonly object DatabaseLock = new();
     private TestDatabase? _database;
 
     public InMemorySink Logger { get; } = new();
@@ -61,22 +65,19 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
             throw new Exception("Invalid Test environment");
         }
 
+        StartDatabase();
+
         builder.ConfigureAppConfiguration((hostingContext, config) =>
         {
-            string environmentName = hostingContext.HostingEnvironment.EnvironmentName;
-
-            // This will clear all previously registered configuration sources.
             config.Sources.Clear();
-
-            // Add configuration sources, e.g., JSON files, environment variables.
-            // Load Test settings from appsettings.Test.json
             config
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
-                .AddJsonFile($"appsettings.{environmentName}.json", optional: true, reloadOnChange: false)
+                .AddJsonFile($"appsettings.{hostingContext.HostingEnvironment.EnvironmentName}.json", optional: true, reloadOnChange: false)
                 .AddEnvironmentVariables()
                 .AddDotNetEnv(".env", LoadOptions.TraversePath())
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
+                    ["ConnectionStrings:Default"] = _postgres!.GetConnectionString(),
                     ["API_KEY"] = TestApiKey
                 });
         });
@@ -96,6 +97,25 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
                 return new SerilogLoggerFactory(logger, dispose: true);
             });
         });
+    }
+
+    private static void StartDatabase()
+    {
+        lock (DatabaseLock)
+        {
+            if (_postgres is not null)
+            {
+                return;
+            }
+
+            _postgres = new PostgreSqlBuilder("postgres:17-alpine")
+                .WithDatabase("demo_test")
+                .WithUsername("postgres")
+                .WithPassword("postgres")
+                .Build();
+                
+            _postgres.StartAsync().GetAwaiter().GetResult();
+        }
     }
 
 }

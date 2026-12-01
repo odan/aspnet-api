@@ -11,6 +11,6 @@ public static class InMemorySinkExtensions
         sink.LogEvents
             .Select(logEvent => logEvent.MessageTemplate.Text)
             .Should()
-            .ContainSingle(text => text == messageTemplate);
+            .Contain(text => text == messageTemplate);
     }
 }

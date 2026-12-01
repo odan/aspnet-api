@@ -45,7 +45,7 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
 });
 
 // Services
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure();
 builder.Services.AddApplication();
 
 var app = builder.Build();
