@@ -2,20 +2,20 @@ namespace Demo.Tests;
 
 using System;
 
+using DotNetEnv;
+using DotNetEnv.Configuration;
+
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Time.Testing;
 
 using Serilog;
 using Serilog.Extensions.Logging;
 using Serilog.Sinks.InMemory;
-
-using DotNetEnv;
-using DotNetEnv.Configuration;
 
 using Testcontainers.PostgreSql;
 
@@ -113,7 +113,7 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
                 .WithUsername("postgres")
                 .WithPassword("postgres")
                 .Build();
-                
+
             _postgres.StartAsync().GetAwaiter().GetResult();
         }
     }

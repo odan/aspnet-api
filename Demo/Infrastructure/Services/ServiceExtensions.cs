@@ -11,16 +11,17 @@ using Demo.Infrastructure.Localization;
 using Demo.Infrastructure.Persistence;
 using Demo.Infrastructure.Security;
 
+using FluentValidation;
+
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Http.Diagnostics;
+using Microsoft.Extensions.Localization;
 using Microsoft.OpenApi;
 
 using Npgsql;
-using FluentValidation;
 
 using SqlKata.Compilers;
 using SqlKata.Execution;
