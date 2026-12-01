@@ -4,9 +4,13 @@ public static class FindUsersHandler
 {
     public static async Task<FindUsersResponse> Handle(
         FindUsersRepository repository,
+        string? username = null,
+        string? email = null,
+        string? firstName = null,
+        string? lastName = null,
         CancellationToken ct = default)
     {
-        var users = await repository.FindUsers(ct);
+        var users = await repository.FindUsers(username, email, firstName, lastName, ct);
 
         // Custom logic
         // ...
@@ -18,6 +22,8 @@ public static class FindUsersHandler
                 Id = user.Id,
                 Username = user.Username,
                 Email = user.Email,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
             }).ToList()
         };
     }

@@ -36,7 +36,7 @@
 ## Schema
 
 - Forward-only SQL files in `Infrastructure/Migrations/`. Keep the full current schema in `Infrastructure/Schema/schema.sql`.
-- Do not change schema in startup or repositories.
+- Prefix migration filenames with a UTC datetime in `yyyyMMddHHmmss` format, followed by an underscore and a descriptive name.
 
 ## Secrets and verification
 

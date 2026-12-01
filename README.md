@@ -15,13 +15,13 @@ A minimal ASP.NET Core API organized as vertical slices in a single project.
 
 1. `Program.cs` maps a route to a static handler method.
 2. The handler receives dependencies from DI (validator, repository, logger) plus the request model.
-3. Validators run cheap DataAnnotations checks first, then business or database checks. Failures throw `InputValidationException`.
+3. FluentValidation validators run input and business checks. Failures throw FluentValidation's `ValidationException`.
 4. Repositories talk to PostgreSQL through a scoped SqlKata `QueryFactory`.
 5. The handler returns an `IResult` or a response DTO.
 
 Unhandled exceptions are mapped to Problem Details:
 
-* `InputValidationException` → `400` (`ValidationExceptionHandler`)
+* FluentValidation `ValidationException` → `400` (`ValidationExceptionHandler`)
 * anything else → `500` (`ErrorExceptionHandler`)
 
 `/api` routes require the `ApiKey` authorization policy (`X-API-Key` header). `/` and OpenAPI do not.
@@ -50,6 +50,7 @@ Middleware order:
 Database migrations run automatically after the host is built.
 
 See [Database transactions](docs/database-transactions.md) for how a handler starts a unit of work and passes `IDbTransaction` into repositories.
+See [Users API](docs/users-api.md) for endpoint payloads, query filters, validation, and responses.
 
 ## Project Structure
 
@@ -85,15 +86,10 @@ Demo/
 │           ├── DeleteUserHandler.cs
 │           └── DeleteUserRepository.cs
 ├── Infrastructure/                            # Technical adapters
-│   ├── Validation/
-│   │   ├── InputValidationException.cs        # Thrown by validators
-│   │   └── ValidationExtensions.cs            # DataAnnotations helpers
 │   ├── Exceptions/
 │   │   ├── ValidationExceptionHandler.cs      # 400 Problem Details
 │   │   └── ErrorExceptionHandler.cs           # 500 Problem Details
 │   ├── Localization/                          # NGettext IStringLocalizer
-│   ├── Logging/
-│   │   └── HttpLoggingMiddleware.cs
 │   ├── Table/
 │   │   ├── Table.cs                           # Typed SqlKata table names/aliases
 │   │   ├── Field.cs                           # Typed SqlKata column identifiers
@@ -129,7 +125,7 @@ Demo.Tests/
 * 12-Factor `.env` configuration loader (for local secrets)
 * SqlKata + PostgreSQL
 * API key authentication (`X-API-Key`)
-* Input validation (DataAnnotations and custom validators)
+* Input validation (FluentValidation)
 * Problem Details exception handlers
 * Localization (NGettext)
 * Context-specific logging (Serilog)
@@ -176,7 +172,7 @@ Modify the database and credentials accordingly.
 
 In production, set the environment variable `ConnectionStrings__Default` to the connection string. The double underscore maps to the configuration key `ConnectionStrings:Default`.
 
-The `/api` routes require an API key in the `X-API-Key` request header. Set `API_KEY` to one accepted key, or set `API_KEYS` to a semicolon-separated list of accepted keys. Configure these as environment variables in production; for local development, add them to `Demo/.env`.
+The `/api` routes require an API key in the `X-API-Key` request header. Set `API_KEY` to one accepted key, or set `API_KEYS` to a semicolon-separated list of accepted keys. Configure these as environment variables in production; for local development, copy `Demo/.env.example` to `Demo/.env` and set the values there.
 
 ## Reverse proxy headers
 
@@ -200,10 +196,10 @@ Migrations are plain SQL files in `Demo/Infrastructure/Migrations` and are execu
 
 ### Add migration
 
-Add a new SQL file to `Demo/Infrastructure/Migrations` using a sortable name, for example:
+Add a new SQL file to `Demo/Infrastructure/Migrations` with a UTC datetime prefix in `yyyyMMddHHmmss` format, followed by an underscore and descriptive name. For example:
 
 ```
-002_AddExampleColumn.sql
+20261201143000_AddExampleColumn.sql
 ```
 
 Then run the application. DbUp applies pending scripts automatically.

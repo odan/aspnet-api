@@ -67,8 +67,8 @@ public class FindUsersEndpointTests : IClassFixture<ApplicationFactory<Program>>
         actual.Should().BeEquivalentTo(new FindUsersResponse
         {
             Users = [
-                new() { Id = 1, Username = "john", Email = null },
-                new() { Id = 2, Username = "sally", Email = null },
+                new() { Id = 1, Username = "john", Email = "john@example.com", FirstName = "John", LastName = "Doe" },
+                new() { Id = 2, Username = "sally", Email = "sally@example.com", FirstName = "Sally", LastName = "Doe" },
             ]
         });
     }

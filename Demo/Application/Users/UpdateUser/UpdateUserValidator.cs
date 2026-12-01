@@ -1,20 +1,27 @@
 namespace Demo.Application.Users.UpdateUser;
 
-using Demo.Infrastructure.Validation;
+using FluentValidation;
 
-public sealed class UpdateUserValidator(UpdateUserRepository repository)
+public sealed class UpdateUserValidator : AbstractValidator<UpdateUserRequest>
 {
-    public async Task Validate(int id, UpdateUserRequest command, CancellationToken ct = default)
+    public UpdateUserValidator()
     {
-        var errors = command.Validate().ThrowIfAny(command);
-
-        var username = command.Username?.Trim();
-        if (!string.IsNullOrWhiteSpace(username) &&
-            await repository.ExistsUsername(username, id, ct))
-        {
-            errors.AddError("Username already taken", nameof(command.Username));
-        }
-
-        errors.ThrowIfAny(command);
+        RuleFor(request => request.FirstName)
+            .NotEmpty().WithMessage("Required");
+        RuleFor(request => request.LastName)
+            .NotEmpty().WithMessage("Required");
+        RuleFor(request => request.DateOfBirth)
+            .Must(dateOfBirth => dateOfBirth is null || dateOfBirth.Value <= DateTime.UtcNow)
+            .WithMessage("Date of birth must be in the past.");
     }
+
+    public async Task Validate(UpdateUserRequest command, CancellationToken ct = default)
+    {
+        var validationResult = await ValidateAsync(command, ct);
+        if (!validationResult.IsValid)
+        {
+            throw new ValidationException(validationResult.Errors);
+        }
+    }
+
 }

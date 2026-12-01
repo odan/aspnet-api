@@ -11,6 +11,28 @@ public sealed class ErrorExceptionHandler(
         Exception exception,
         CancellationToken ct)
     {
+        if (exception is BadHttpRequestException badHttpRequestException)
+        {
+            logger.LogWarning(
+                badHttpRequestException,
+                "Invalid HTTP request {Method} {Path}",
+                context.Request.Method,
+                context.Request.Path);
+
+            context.Response.StatusCode = badHttpRequestException.StatusCode;
+            context.Response.ContentType = "application/problem+json";
+
+            var badRequestProblem = new ProblemDetails
+            {
+                Title = "Invalid request",
+                Status = badHttpRequestException.StatusCode,
+                Detail = "The request could not be read.",
+            };
+
+            await context.Response.WriteAsJsonAsync(badRequestProblem, ct);
+            return true;
+        }
+
         logger.LogError(
             exception,
             "Unhandled exception for request {Method} {Path}",

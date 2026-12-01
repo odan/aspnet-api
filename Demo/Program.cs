@@ -4,7 +4,6 @@ using Demo.Application.Users.DeleteUser;
 using Demo.Application.Users.FindUser;
 using Demo.Application.Users.GetUser;
 using Demo.Application.Users.UpdateUser;
-using Demo.Infrastructure.Logging;
 using Demo.Infrastructure.Persistence;
 using Demo.Infrastructure.Services;
 
@@ -28,6 +27,21 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
     loggerConfiguration
         .ReadFrom.Configuration(context.Configuration)
         .Enrich.FromLogContext();
+
+    var httpLogPath = context.Configuration["HttpLogging:FilePath"];
+    if (!string.IsNullOrWhiteSpace(httpLogPath))
+    {
+        loggerConfiguration.WriteTo.Logger(httpLogger => httpLogger
+            .Filter.ByIncludingOnly(logEvent =>
+                logEvent.Properties.TryGetValue("SourceContext", out var sourceContext) &&
+                sourceContext.ToString().Trim('"') ==
+                    "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware")
+            .WriteTo.File(
+                httpLogPath,
+                rollingInterval: RollingInterval.Day,
+                retainedFileCountLimit: context.HostingEnvironment.IsDevelopment() ? 30 : 14,
+                shared: true));
+    }
 });
 
 // Services
@@ -45,7 +59,7 @@ using (var scope = app.Services.CreateScope())
 // Apply forwarded host, scheme, and client IP before other middleware reads the request.
 app.UseForwardedHeaders();
 app.UseExceptionHandler();
-app.UseMiddleware<HttpLoggingMiddleware>();
+app.UseHttpLogging();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRequestLocalization();

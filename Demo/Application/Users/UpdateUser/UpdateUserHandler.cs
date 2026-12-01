@@ -13,11 +13,16 @@ public static class UpdateUserHandler
         var logger = loggerFactory.CreateLogger(nameof(UpdateUserHandler));
         logger.LogInformation("Update user {id} {request}", id, request);
 
-        await validator.Validate(id, request, ct);
+        await validator.Validate(request, ct);
 
         try
         {
-            await repository.UpdateUser(id, request.Username ?? "", request.Email, ct);
+            await repository.UpdateUser(
+                id,
+                request.FirstName!,
+                request.LastName!,
+                request.DateOfBirth,
+                ct);
 
             logger.LogInformation("User updated. User-ID: {userId}", id);
 

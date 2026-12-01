@@ -51,6 +51,7 @@ public class CreateUserEndpointTests : IClassFixture<ApplicationFactory<Program>
     public async Task TestCreateUserValidation()
     {
         _factory.Database.ClearTables();
+        _factory.Time.SetUtcNow(new DateTimeOffset(2023, 12, 31, 0, 0, 0, TimeSpan.Zero));
 
         var client = _factory.CreateApiClient();
         var content = new
@@ -66,16 +67,14 @@ public class CreateUserEndpointTests : IClassFixture<ApplicationFactory<Program>
 
         var expectedResponse = new ValidationProblemDetails
         {
-            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.1",
             Title = "One or more validation errors occurred.",
             Status = 400,
-            Instance = "/api/users",
             Errors =
             {
-                ["email"] = ["E-Mail is required."],
-                ["password"] = ["Password is required."],
-                ["firstName"] = ["First name is required."],
-                ["lastName"] = ["Last name is required."]
+                ["email"] = ["Required"],
+                ["password"] = ["Required"],
+                ["firstName"] = ["Required"],
+                ["lastName"] = ["Required"]
             }
         };
 

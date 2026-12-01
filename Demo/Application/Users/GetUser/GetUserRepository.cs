@@ -6,7 +6,7 @@ using SqlKata.Execution;
 
 public sealed class GetUserRepository(QueryFactory db)
 {
-    public async Task<GetUserByIdRow> GetUserById(int id, CancellationToken ct = default)
+    public async Task<GetUserByIdRow?> FindUserById(int id, CancellationToken ct = default)
     {
         var users = new UsersTable();
 
@@ -17,6 +17,6 @@ public sealed class GetUserRepository(QueryFactory db)
             .Where(users.Id, id)
             .FirstOrDefaultAsync<GetUserByIdRow>(cancellationToken: ct);
 
-        return user ?? throw new InvalidDataException("User not found");
+        return user;
     }
 }

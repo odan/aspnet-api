@@ -12,12 +12,15 @@ using Demo.Infrastructure.Persistence;
 using Demo.Infrastructure.Security;
 
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Http.Diagnostics;
 using Microsoft.OpenApi;
 
 using Npgsql;
+using FluentValidation;
 
 using SqlKata.Compilers;
 using SqlKata.Execution;
@@ -43,6 +46,8 @@ public static class ServiceExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
+
         var connectionString = configuration.GetConnectionString("Default")
             ?? throw new InvalidOperationException("Missing connection string 'Default'.");
 
@@ -56,6 +61,19 @@ public static class ServiceExtensions
         services.AddScoped<DatabaseMigrator>();
         services.AddScoped<ITransactionFactory, NpgsqlTransactionFactory>();
         services.AddSingleton(TimeProvider.System);
+
+        services.AddRedaction();
+        services.AddHttpLoggingRedaction(options =>
+        {
+            options.RequestPathParameterRedactionMode = HttpRouteParameterRedactionMode.None;
+        });
+        services.AddHttpLogging(options =>
+        {
+            options.LoggingFields = HttpLoggingFields.All;
+            options.RequestBodyLogLimit = 64 * 1024;
+            options.ResponseBodyLogLimit = 1024;
+            options.CombineLogs = true;
+        });
 
         services
             .AddAuthentication("ApiKey")

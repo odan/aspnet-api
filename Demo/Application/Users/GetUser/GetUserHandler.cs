@@ -4,19 +4,24 @@ public static class GetUserHandler
 {
     public const string RouteName = "GetUser";
 
-    public static async Task<GetUserResponse> Handle(
+    public static async Task<IResult> Handle(
         GetUserRepository repository,
         int id,
         CancellationToken ct = default)
     {
-        var user = await repository.GetUserById(id, ct);
+        var user = await repository.FindUserById(id, ct);
 
-        // ...
+        if (user is null)
+        {
+            return Results.NotFound();
+        }
 
-        return new GetUserResponse
+        var response = new GetUserResponse
         {
             UserId = user.Id,
             UserName = user.Username,
         };
+
+        return Results.Ok(response);
     }
 }
