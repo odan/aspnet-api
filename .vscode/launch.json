@@ -22,7 +22,8 @@
         "uriFormat": "%s/swagger/index.html"
       },
       "console": "integratedTerminal",
-      "stopAtEntry": false
+      "stopAtEntry": false,
+      "justMyCode": false
     }
   ]
 }
