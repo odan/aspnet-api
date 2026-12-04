@@ -24,7 +24,7 @@ public class Field<T> : Field
 
     public override string ToString()
     {
-        var identifier = $"{Table.Alias ?? Table.Name}.{Name}";
+        var identifier = $"{Table.Alias ?? Table.TableName}.{Name}";
 
         return Alias == null
             ? identifier

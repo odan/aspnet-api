@@ -29,7 +29,7 @@ public sealed class ErrorExceptionHandler(
                 Detail = "The request could not be read.",
             };
 
-            await context.Response.WriteAsJsonAsync(badRequestProblem, ct);
+            await context.Response.WriteAsJsonAsync(badRequestProblem, options: null, contentType: "application/problem+json", cancellationToken: ct);
             return true;
         }
 
@@ -49,7 +49,8 @@ public sealed class ErrorExceptionHandler(
             Detail = "An unexpected error occurred",
         };
 
-        await context.Response.WriteAsJsonAsync(problem, ct);
+        await context.Response.WriteAsJsonAsync(problem, options: null, contentType: "application/problem+json", cancellationToken: ct);
         return true;
     }
 }
+
