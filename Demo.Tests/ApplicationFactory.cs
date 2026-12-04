@@ -108,7 +108,7 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
                 return;
             }
 
-            _postgres = new PostgreSqlBuilder("postgres:19-alpine")
+            _postgres = new PostgreSqlBuilder("postgres:18-alpine")
                 .WithDatabase("demo_test")
                 .WithUsername("postgres")
                 .WithPassword("postgres")
