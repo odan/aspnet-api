@@ -1,5 +1,6 @@
 using System.Data;
 using System.Globalization;
+using System.Text.Json;
 
 using Demo.Application.Users.CreateUser;
 using Demo.Application.Users.DeleteUser;
@@ -46,6 +47,10 @@ public static class ServiceExtensions
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
         ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
+        ValidatorOptions.Global.PropertyNameResolver = (_, memberInfo, _) =>
+            memberInfo is null
+                ? null
+                : JsonNamingPolicy.CamelCase.ConvertName(memberInfo.Name);
 
         services.AddScoped<NpgsqlConnection>(CreateNpgsqlConnection);
         services.AddScoped<IDbConnection>(serviceProvider =>

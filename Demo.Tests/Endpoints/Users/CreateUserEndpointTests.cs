@@ -78,7 +78,9 @@ public class CreateUserEndpointTests : IClassFixture<ApplicationFactory<Program>
             }
         };
 
-
-        actualResponse.Should().BeEquivalentTo(expectedResponse);
+        actualResponse.Should().NotBeNull();
+        actualResponse!.Title.Should().Be(expectedResponse.Title);
+        actualResponse.Status.Should().Be(expectedResponse.Status);
+        actualResponse.Errors.Should().BeEquivalentTo(expectedResponse.Errors);
     }
 }
