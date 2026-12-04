@@ -53,4 +53,3 @@ public sealed class ErrorExceptionHandler(
         return true;
     }
 }
-

@@ -1,6 +1,7 @@
 namespace Demo.Application.Users.CreateUser;
 
 using FluentValidation;
+using FluentValidation.Results;
 
 public sealed class CreateUserValidator : AbstractValidator<CreateUserRequest>
 {
@@ -32,13 +33,9 @@ public sealed class CreateUserValidator : AbstractValidator<CreateUserRequest>
             .WithMessage("Must be over 18 years old");
     }
 
-    public async Task Validate(CreateUserRequest command, CancellationToken ct = default)
+    public Task<ValidationResult> ValidateRequest(CreateUserRequest command, CancellationToken ct = default)
     {
-        var validationResult = await ValidateAsync(command, ct);
-        if (!validationResult.IsValid)
-        {
-            throw new ValidationException(validationResult.Errors);
-        }
+        return ValidateAsync(command, ct);
     }
 
     private async Task<bool> UsernameIsAvailable(string username, CancellationToken ct)

@@ -13,7 +13,11 @@ public static class UpdateUserHandler
         var logger = loggerFactory.CreateLogger(nameof(UpdateUserHandler));
         logger.LogInformation("Update user {id} {request}", id, request);
 
-        await validator.Validate(request, ct);
+        var validationResult = await validator.ValidateRequest(request, ct);
+        if (!validationResult.IsValid)
+        {
+            return Results.ValidationProblem(validationResult.ToDictionary());
+        }
 
         try
         {

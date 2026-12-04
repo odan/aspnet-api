@@ -15,7 +15,9 @@ public static class DeleteUserHandler
         {
             if (await repository.DeleteUser(id, ct) == 0)
             {
-                return Results.NotFound();
+                return Results.Problem(
+                    title: "User not found",
+                    statusCode: StatusCodes.Status404NotFound);
             }
 
             logger.LogInformation("User deleted. User-ID: {userId}", id);

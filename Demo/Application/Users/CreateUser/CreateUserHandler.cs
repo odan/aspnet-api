@@ -15,7 +15,11 @@ public static class CreateUserHandler
         logger.LogInformation("Create new user {request}", request);
 
         // Input validation
-        await validator.Validate(request, ct);
+        var validationResult = await validator.ValidateRequest(request, ct);
+        if (!validationResult.IsValid)
+        {
+            return Results.ValidationProblem(validationResult.ToDictionary());
+        }
 
         try
         {

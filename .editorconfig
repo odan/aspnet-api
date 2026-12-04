@@ -1,3 +1,4 @@
+# https://github.com/dotnet/runtime/blob/main/.editorconfig
 root = true
 
 # All files
@@ -23,9 +24,6 @@ indent_size = 2
 [*.cs]
 max_line_length = 120
 
-# Custom rules
-dotnet_diagnostic.IDE0055.severity = none
-
 #### Core EditorConfig Options ####
 
 # Indentation and spacing
@@ -33,7 +31,7 @@ indent_size = 4
 tab_width = 4
 
 # New line preferences
-insert_final_newline = false
+insert_final_newline = true
 
 #### .NET Coding Conventions ####
 [*.{cs,vb}]

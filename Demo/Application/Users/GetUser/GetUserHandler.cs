@@ -13,7 +13,9 @@ public static class GetUserHandler
 
         if (user is null)
         {
-            return Results.NotFound();
+            return Results.Problem(
+                title: "User not found",
+                statusCode: StatusCodes.Status404NotFound);
         }
 
         var response = new GetUserResponse

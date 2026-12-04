@@ -1,6 +1,7 @@
 namespace Demo.Application.Users.UpdateUser;
 
 using FluentValidation;
+using FluentValidation.Results;
 
 public sealed class UpdateUserValidator : AbstractValidator<UpdateUserRequest>
 {
@@ -15,13 +16,9 @@ public sealed class UpdateUserValidator : AbstractValidator<UpdateUserRequest>
             .WithMessage("Date of birth must be in the past.");
     }
 
-    public async Task Validate(UpdateUserRequest command, CancellationToken ct = default)
+    public Task<ValidationResult> ValidateRequest(UpdateUserRequest command, CancellationToken ct = default)
     {
-        var validationResult = await ValidateAsync(command, ct);
-        if (!validationResult.IsValid)
-        {
-            throw new ValidationException(validationResult.Errors);
-        }
+        return ValidateAsync(command, ct);
     }
 
 }

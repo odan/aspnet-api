@@ -78,7 +78,6 @@ public static class ServiceExtensions
             options.AddPolicy("ApiKey", policy =>
                 policy.AddAuthenticationSchemes("ApiKey").RequireAuthenticatedUser()));
 
-        services.AddExceptionHandler<ValidationExceptionHandler>();
         services.AddExceptionHandler<ErrorExceptionHandler>();
         services.AddProblemDetails();
 
