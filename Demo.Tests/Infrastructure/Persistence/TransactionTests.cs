@@ -24,9 +24,9 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
         _factory.Database.ClearTables();
 
         using var scope = _factory.Services.CreateScope();
-        var services = scope.ServiceProvider;
-        var db = services.GetRequiredService<QueryFactory>();
-        var transactionFactory = services.GetRequiredService<ITransactionFactory>();
+        var db = scope.ServiceProvider.GetRequiredService<QueryFactory>();
+        var transactionFactory = scope.ServiceProvider.GetRequiredService<ITransactionFactory>();
+        
         await using var transaction = await transactionFactory.BeginTransaction(ct);
 
         try
