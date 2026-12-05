@@ -1,0 +1,56 @@
+using Demo.Infrastructure.Persistence;
+
+using Microsoft.Extensions.DependencyInjection;
+
+using SqlKata.Execution;
+
+namespace Demo.Tests.Infrastructure.Persistence;
+
+public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>>
+{
+    private readonly ApplicationFactory<Program> _factory;
+
+    public TransactionTests(ApplicationFactory<Program> factory)
+    {
+        _factory = factory;
+    }
+
+    [Fact]
+    public async Task CatchingFailureRollsBackChanges()
+    {
+        using var cancellationTokenSource = new CancellationTokenSource();
+        var ct = cancellationTokenSource.Token;
+
+        _factory.Database.ClearTables();
+
+        using var scope = _factory.Services.CreateScope();
+        var services = scope.ServiceProvider;
+        var db = services.GetRequiredService<QueryFactory>();
+        var transactionFactory = services.GetRequiredService<ITransactionFactory>();
+        await using var transaction = await transactionFactory.BeginTransaction(ct);
+
+        try
+        {
+            await db.Query("users").InsertAsync(
+                new Dictionary<string, object?>
+                {
+                    ["username"] = "rollback-user",
+                    ["email"] = "rollback@example.com"
+                },
+                transaction: transaction,
+                cancellationToken: ct);
+
+            throw new InvalidOperationException("Simulated failure after the database change.");
+        }
+        catch (InvalidOperationException)
+        {
+            await transaction.RollbackAsync(ct);
+        }
+
+        var userCount = await db.Query("users")
+            .Where("username", "rollback-user")
+            .CountAsync<int>(cancellationToken: ct);
+
+        userCount.Should().Be(0);
+    }
+}
