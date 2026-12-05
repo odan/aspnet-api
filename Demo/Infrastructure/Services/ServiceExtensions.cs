@@ -62,6 +62,7 @@ public static class ServiceExtensions
         services.AddScoped<DatabaseMigrator>();
         services.AddScoped<ITransactionFactory, NpgsqlTransactionFactory>();
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<PasswordHasher>();
 
         services.AddRedaction();
         services.AddHttpLoggingRedaction(options =>

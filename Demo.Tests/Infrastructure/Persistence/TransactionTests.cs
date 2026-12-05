@@ -26,7 +26,7 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<QueryFactory>();
         var transactionFactory = scope.ServiceProvider.GetRequiredService<ITransactionFactory>();
-        
+
         await using var transaction = await transactionFactory.BeginTransactionAsync(cancellationToken);
 
         try

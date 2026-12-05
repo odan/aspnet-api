@@ -1,12 +1,14 @@
 namespace Demo.Application.Users.CreateUser;
 
 using Demo.Application.Users.GetUser;
+using Demo.Infrastructure.Security;
 
 public static class CreateUserHandler
 {
     public static async Task<IResult> Handle(
         CreateUserValidator validator,
         CreateUserRepository repository,
+        PasswordHasher passwordHasher,
         ILoggerFactory loggerFactory,
         CreateUserRequest request,
         CancellationToken cancellationToken = default)
@@ -26,6 +28,7 @@ public static class CreateUserHandler
             var userId = await repository.InsertUser(
                 request.Username,
                 request.Email,
+                passwordHasher.Hash(request.Password!),
                 request.FirstName,
                 request.LastName,
                 cancellationToken);

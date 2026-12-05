@@ -8,6 +8,8 @@ public sealed class UsersTable : Table
 
     public Field<string?> Email { get; }
 
+    public Field<string?> Password { get; }
+
     public Field<string?> FirstName { get; }
 
     public Field<string?> LastName { get; }
@@ -22,6 +24,7 @@ public sealed class UsersTable : Table
         Id = new(this, "id");
         Username = new(this, "username");
         Email = new(this, "email");
+        Password = new(this, "password");
         FirstName = new(this, "first_name");
         LastName = new(this, "last_name");
         CreatedAt = new(this, "created_at");

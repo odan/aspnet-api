@@ -18,6 +18,7 @@ public sealed class CreateUserRepository(QueryFactory db)
     public async Task<int> InsertUser(
         string username,
         string? email,
+        string password,
         string? firstName,
         string? lastName,
         CancellationToken cancellationToken = default)
@@ -28,6 +29,7 @@ public sealed class CreateUserRepository(QueryFactory db)
             Values.Of(
                 (users.Username, username),
                 (users.Email, email),
+                (users.Password, password),
                 (users.FirstName, firstName),
                 (users.LastName, lastName)),
             cancellationToken: cancellationToken);
