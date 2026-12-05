@@ -33,19 +33,19 @@ public sealed class CreateUserValidator : AbstractValidator<CreateUserRequest>
             .WithMessage("Must be over 18 years old");
     }
 
-    public Task<ValidationResult> ValidateRequest(CreateUserRequest command, CancellationToken ct = default)
+    public Task<ValidationResult> ValidateRequest(CreateUserRequest command, CancellationToken cancellationToken = default)
     {
-        return ValidateAsync(command, ct);
+        return ValidateAsync(command, cancellationToken);
     }
 
-    private async Task<bool> UsernameIsAvailable(string username, CancellationToken ct)
+    private async Task<bool> UsernameIsAvailable(string username, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(username))
         {
             return true;
         }
 
-        return !await repository.ExistsUsername(username.Trim(), ct);
+        return !await repository.ExistsUsername(username.Trim(), cancellationToken);
     }
 
     private int GetAge(DateTime birthDate)

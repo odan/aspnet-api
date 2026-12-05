@@ -8,9 +8,9 @@ public static class FindUsersHandler
         string? email = null,
         string? firstName = null,
         string? lastName = null,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
-        var users = await repository.FindUsers(username, email, firstName, lastName, ct);
+        var users = await repository.FindUsers(username, email, firstName, lastName, cancellationToken);
 
         // Custom logic
         // ...

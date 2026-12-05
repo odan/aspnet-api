@@ -16,9 +16,9 @@ public sealed class UpdateUserValidator : AbstractValidator<UpdateUserRequest>
             .WithMessage("Date of birth must be in the past.");
     }
 
-    public Task<ValidationResult> ValidateRequest(UpdateUserRequest command, CancellationToken ct = default)
+    public Task<ValidationResult> ValidateRequest(UpdateUserRequest command, CancellationToken cancellationToken = default)
     {
-        return ValidateAsync(command, ct);
+        return ValidateAsync(command, cancellationToken);
     }
 
 }

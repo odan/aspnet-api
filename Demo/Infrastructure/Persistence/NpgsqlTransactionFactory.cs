@@ -6,9 +6,9 @@ namespace Demo.Infrastructure.Persistence;
 
 public sealed class NpgsqlTransactionFactory(NpgsqlConnection connection) : ITransactionFactory
 {
-    public async Task<DbTransaction> BeginTransaction(CancellationToken ct = default)
+    public async Task<DbTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
-        await connection.OpenAsync(ct);
-        return await connection.BeginTransactionAsync(ct);
+        await connection.OpenAsync(cancellationToken);
+        return await connection.BeginTransactionAsync(cancellationToken);
     }
 }

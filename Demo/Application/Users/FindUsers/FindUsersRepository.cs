@@ -11,7 +11,7 @@ public sealed class FindUsersRepository(QueryFactory db)
         string? email = null,
         string? firstName = null,
         string? lastName = null,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
         var users = new UsersTable();
 
@@ -44,7 +44,7 @@ public sealed class FindUsersRepository(QueryFactory db)
             query.WhereLike(users.LastName, $"%{lastName.Trim()}%");
         }
 
-        var rows = await query.GetAsync<FindUsersRow>(cancellationToken: ct);
+        var rows = await query.GetAsync<FindUsersRow>(cancellationToken: cancellationToken);
 
         return rows.ToList();
     }

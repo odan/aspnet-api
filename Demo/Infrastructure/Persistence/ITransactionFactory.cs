@@ -4,5 +4,5 @@ namespace Demo.Infrastructure.Persistence;
 
 public interface ITransactionFactory
 {
-    Task<DbTransaction> BeginTransaction(CancellationToken ct = default);
+    Task<DbTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);
 }

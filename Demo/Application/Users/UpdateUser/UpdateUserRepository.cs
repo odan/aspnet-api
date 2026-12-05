@@ -11,7 +11,7 @@ public sealed class UpdateUserRepository(QueryFactory db)
         string firstName,
         string lastName,
         DateTime? dateOfBirth,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
         var users = new UsersTable();
 
@@ -22,6 +22,6 @@ public sealed class UpdateUserRepository(QueryFactory db)
                     (users.FirstName, firstName),
                     (users.LastName, lastName),
                     (users.DateOfBirth, dateOfBirth)),
-                cancellationToken: ct);
+                cancellationToken: cancellationToken);
     }
 }

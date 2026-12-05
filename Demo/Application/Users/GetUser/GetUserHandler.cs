@@ -7,9 +7,9 @@ public static class GetUserHandler
     public static async Task<IResult> Handle(
         GetUserRepository repository,
         int id,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
-        var user = await repository.FindUserById(id, ct);
+        var user = await repository.FindUserById(id, cancellationToken);
 
         if (user is null)
         {

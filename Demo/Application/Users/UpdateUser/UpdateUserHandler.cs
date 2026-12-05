@@ -8,12 +8,12 @@ public static class UpdateUserHandler
         ILoggerFactory loggerFactory,
         int id,
         UpdateUserRequest request,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
         var logger = loggerFactory.CreateLogger(nameof(UpdateUserHandler));
         logger.LogInformation("Update user {id} {request}", id, request);
 
-        var validationResult = await validator.ValidateRequest(request, ct);
+        var validationResult = await validator.ValidateRequest(request, cancellationToken);
         if (!validationResult.IsValid)
         {
             return Results.ValidationProblem(validationResult.ToDictionary());
@@ -26,7 +26,7 @@ public static class UpdateUserHandler
                 request.FirstName!,
                 request.LastName!,
                 request.DateOfBirth,
-                ct);
+                cancellationToken);
 
             logger.LogInformation("User updated. User-ID: {userId}", id);
 

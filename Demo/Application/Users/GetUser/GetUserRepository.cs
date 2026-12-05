@@ -6,7 +6,7 @@ using SqlKata.Execution;
 
 public sealed class GetUserRepository(QueryFactory db)
 {
-    public async Task<GetUserByIdRow?> FindUserById(int id, CancellationToken ct = default)
+    public async Task<GetUserByIdRow?> FindUserById(int id, CancellationToken cancellationToken = default)
     {
         var users = new UsersTable();
 
@@ -15,7 +15,7 @@ public sealed class GetUserRepository(QueryFactory db)
                 users.Id.As("Id"),
                 users.Username.As("Username"))
             .Where(users.Id, id)
-            .FirstOrDefaultAsync<GetUserByIdRow>(cancellationToken: ct);
+            .FirstOrDefaultAsync<GetUserByIdRow>(cancellationToken: cancellationToken);
 
         return user;
     }

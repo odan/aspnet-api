@@ -6,13 +6,13 @@ using SqlKata.Execution;
 
 public sealed class CreateUserRepository(QueryFactory db)
 {
-    public Task<bool> ExistsUsername(string username, CancellationToken ct = default)
+    public Task<bool> ExistsUsername(string username, CancellationToken cancellationToken = default)
     {
         var users = new UsersTable();
 
         return db.Query(users)
             .Where(users.Username, username)
-            .ExistsAsync(cancellationToken: ct);
+            .ExistsAsync(cancellationToken: cancellationToken);
     }
 
     public async Task<int> InsertUser(
@@ -20,10 +20,8 @@ public sealed class CreateUserRepository(QueryFactory db)
         string? email,
         string? firstName,
         string? lastName,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(username);
-
         var users = new UsersTable();
 
         return await db.Query(users).InsertGetIdAsync<int>(
@@ -32,6 +30,6 @@ public sealed class CreateUserRepository(QueryFactory db)
                 (users.Email, email),
                 (users.FirstName, firstName),
                 (users.LastName, lastName)),
-            cancellationToken: ct);
+            cancellationToken: cancellationToken);
     }
 }

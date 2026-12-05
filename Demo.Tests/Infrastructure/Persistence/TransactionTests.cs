@@ -19,7 +19,7 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
     public async Task CatchingFailureRollsBackChanges()
     {
         using var cancellationTokenSource = new CancellationTokenSource();
-        var ct = cancellationTokenSource.Token;
+        var cancellationToken = cancellationTokenSource.Token;
 
         _factory.Database.ClearTables();
 
@@ -27,7 +27,7 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
         var db = scope.ServiceProvider.GetRequiredService<QueryFactory>();
         var transactionFactory = scope.ServiceProvider.GetRequiredService<ITransactionFactory>();
         
-        await using var transaction = await transactionFactory.BeginTransaction(ct);
+        await using var transaction = await transactionFactory.BeginTransactionAsync(cancellationToken);
 
         try
         {
@@ -38,18 +38,18 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
                     ["email"] = "rollback@example.com"
                 },
                 transaction: transaction,
-                cancellationToken: ct);
+                cancellationToken: cancellationToken);
 
             throw new InvalidOperationException("Simulated failure after the database change.");
         }
         catch (InvalidOperationException)
         {
-            await transaction.RollbackAsync(ct);
+            await transaction.RollbackAsync(cancellationToken);
         }
 
         var userCount = await db.Query("users")
             .Where("username", "rollback-user")
-            .CountAsync<int>(cancellationToken: ct);
+            .CountAsync<int>(cancellationToken: cancellationToken);
 
         userCount.Should().Be(0);
     }

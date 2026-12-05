@@ -9,13 +9,13 @@ public static class CreateUserHandler
         CreateUserRepository repository,
         ILoggerFactory loggerFactory,
         CreateUserRequest request,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
         var logger = loggerFactory.CreateLogger(nameof(CreateUserHandler));
         logger.LogInformation("Create new user {request}", request);
 
         // Input validation
-        var validationResult = await validator.ValidateRequest(request, ct);
+        var validationResult = await validator.ValidateRequest(request, cancellationToken);
         if (!validationResult.IsValid)
         {
             return Results.ValidationProblem(validationResult.ToDictionary());
@@ -28,7 +28,7 @@ public static class CreateUserHandler
                 request.Email,
                 request.FirstName,
                 request.LastName,
-                ct);
+                cancellationToken);
 
             // Logging
             logger.LogInformation("User created. User-ID: {userId}", userId);

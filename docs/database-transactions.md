@@ -30,8 +30,8 @@ public static async Task<IResult> Handle(
     CancellationToken cancellationToken)
 {
     var logger = loggerFactory.CreateLogger("ExampleHandler");
-    await using var transaction =
-        await transactionFactory.BeginTransaction(cancellationToken);
+
+    await using var transaction = await transactionFactory.BeginTransactionAsync(cancellationToken);
 
     try
     {
@@ -49,24 +49,17 @@ public static async Task<IResult> Handle(
             return Results.Conflict();
         }
 
+        await transaction.CommitAsync(cancellationToken);
     }
     catch (Exception exception)
     {
         logger.LogError(exception, "The example operation failed.");
-
-        try
-        {
-            await transaction.RollbackAsync(CancellationToken.None);
-        }
-        catch (Exception rollbackException)
-        {
-            logger.LogError(rollbackException, "Rolling back the example transaction failed.");
-        }
+        
+        await transaction.RollbackAsync(cancellationToken);
 
         return Results.Problem("The operation could not be completed.");
     }
-
-    await transaction.CommitAsync(cancellationToken);
+    
     return Results.Ok();
 }
 ```

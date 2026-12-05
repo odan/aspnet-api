@@ -6,14 +6,14 @@ public static class DeleteUserHandler
         DeleteUserRepository repository,
         ILoggerFactory loggerFactory,
         int id,
-        CancellationToken ct = default)
+        CancellationToken cancellationToken = default)
     {
         var logger = loggerFactory.CreateLogger(nameof(DeleteUserHandler));
         logger.LogInformation("Delete user {id}", id);
 
         try
         {
-            if (await repository.DeleteUser(id, ct) == 0)
+            if (await repository.DeleteUser(id, cancellationToken) == 0)
             {
                 return Results.Problem(
                     title: "User not found",
