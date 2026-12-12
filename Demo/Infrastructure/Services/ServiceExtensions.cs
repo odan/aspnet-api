@@ -1,5 +1,4 @@
 using System.Data;
-using System.Globalization;
 using System.Text.Json;
 
 using Demo.Application.Users.CreateUser;
@@ -8,7 +7,6 @@ using Demo.Application.Users.FindUser;
 using Demo.Application.Users.GetUser;
 using Demo.Application.Users.UpdateUser;
 using Demo.Infrastructure.Exceptions;
-using Demo.Infrastructure.Localization;
 using Demo.Infrastructure.Persistence;
 using Demo.Infrastructure.Security;
 
@@ -17,9 +15,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.HttpOverrides;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Http.Diagnostics;
-using Microsoft.Extensions.Localization;
 using Microsoft.OpenApi;
 
 using Npgsql;
@@ -95,25 +91,6 @@ public static class ServiceExtensions
             options.ForwardLimit = 1;
         });
 
-        var defaultCulture = new CultureInfo("en-US");
-        CultureInfo.DefaultThreadCurrentCulture = defaultCulture;
-        CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
-
-        services.Configure<RequestLocalizationOptions>(options =>
-        {
-            var supportedCultures = new[]
-            {
-                new CultureInfo("en-US"),
-                new CultureInfo("de-DE"),
-            };
-
-            options.DefaultRequestCulture = new RequestCulture("en-US");
-            options.SupportedCultures = supportedCultures;
-            options.SupportedUICultures = supportedCultures;
-        });
-
-        services.AddLocalization();
-        services.AddSingleton<IStringLocalizerFactory, MoStringLocalizerFactory>();
         services.AddOpenApi(options =>
         {
             options.AddDocumentTransformer((document, _, _) =>

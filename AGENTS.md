@@ -43,3 +43,4 @@
 - Never read `.env`.
 - Run `dotnet build` after code or project changes.
 - Do not add tests unless asked.
+- Keep a Changelog

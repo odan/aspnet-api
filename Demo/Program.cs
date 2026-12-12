@@ -62,8 +62,6 @@ app.UseExceptionHandler();
 app.UseHttpLogging();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseRequestLocalization();
-
 // Endpoints
 app.MapOpenApi();
 app.UseSwaggerUI(options =>
