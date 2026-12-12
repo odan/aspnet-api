@@ -49,7 +49,7 @@ Demo.Tests/
 
 * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 * PostgreSQL
-* Docker or a compatible container runtime to run the integration tests
+* Docker to run integration tests
 
 Clone the repository and enter the project directory:
 
