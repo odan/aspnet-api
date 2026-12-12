@@ -1,4 +1,5 @@
 using System.Data;
+using System.Globalization;
 using System.Text.Json;
 
 using Demo.Application.Users.CreateUser;
@@ -42,12 +43,11 @@ public static class ServiceExtensions
 
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
-        ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
-        ValidatorOptions.Global.PropertyNameResolver = (_, memberInfo, _) =>
-            memberInfo is null
-                ? null
-                : JsonNamingPolicy.CamelCase.ConvertName(memberInfo.Name);
+        var defaultCulture = new CultureInfo("en-US");
+        CultureInfo.DefaultThreadCurrentCulture = defaultCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
 
+        // Persistence
         services.AddScoped<NpgsqlConnection>(CreateNpgsqlConnection);
         services.AddScoped<IDbConnection>(serviceProvider =>
             serviceProvider.GetRequiredService<NpgsqlConnection>());
@@ -59,6 +59,27 @@ public static class ServiceExtensions
         services.AddScoped<ITransactionFactory, NpgsqlTransactionFactory>();
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<PasswordHasher>();
+
+        // Security
+        services
+            .AddAuthentication("ApiKey")
+            .AddScheme<AuthenticationSchemeOptions, ApiKeyAuthenticationHandler>("ApiKey", _ => { });
+        services.AddAuthorization(options =>
+            options.AddPolicy("ApiKey", policy =>
+                policy.AddAuthenticationSchemes("ApiKey").RequireAuthenticatedUser()));
+
+        // Error handling
+        services.AddExceptionHandler<ErrorExceptionHandler>();
+        services.AddProblemDetails();
+
+        // HTTP infrastructure
+        services.Configure<ForwardedHeadersOptions>(options =>
+        {
+            options.ForwardedHeaders = ForwardedHeaders.XForwardedFor |
+                ForwardedHeaders.XForwardedProto |
+                ForwardedHeaders.XForwardedHost;
+            options.ForwardLimit = 1;
+        });
 
         services.AddRedaction();
         services.AddHttpLoggingRedaction(options =>
@@ -73,24 +94,7 @@ public static class ServiceExtensions
             options.CombineLogs = true;
         });
 
-        services
-            .AddAuthentication("ApiKey")
-            .AddScheme<AuthenticationSchemeOptions, ApiKeyAuthenticationHandler>("ApiKey", _ => { });
-        services.AddAuthorization(options =>
-            options.AddPolicy("ApiKey", policy =>
-                policy.AddAuthenticationSchemes("ApiKey").RequireAuthenticatedUser()));
-
-        services.AddExceptionHandler<ErrorExceptionHandler>();
-        services.AddProblemDetails();
-
-        services.Configure<ForwardedHeadersOptions>(options =>
-        {
-            options.ForwardedHeaders = ForwardedHeaders.XForwardedFor |
-                ForwardedHeaders.XForwardedProto |
-                ForwardedHeaders.XForwardedHost;
-            options.ForwardLimit = 1;
-        });
-
+        // OpenAPI
         services.AddOpenApi(options =>
         {
             options.AddDocumentTransformer((document, _, _) =>
@@ -125,6 +129,13 @@ public static class ServiceExtensions
                 return Task.CompletedTask;
             });
         });
+
+        // Validation
+        ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
+        ValidatorOptions.Global.PropertyNameResolver = (_, memberInfo, _) =>
+            memberInfo is null
+                ? null
+                : JsonNamingPolicy.CamelCase.ConvertName(memberInfo.Name);
 
         return services;
     }
