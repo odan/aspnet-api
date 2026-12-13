@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.AspNetCore.OpenApi.Generated</InterceptorsNamespaces>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
@@ -24,7 +25,6 @@
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0-dev-02318" />
     <PackageReference Include="SqlKata.Execution" Version="4.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
-    <EnvFile Include="$(ProjectDir)/.env" />
     <EmbeddedResource Include="$(ProjectDir)/Infrastructure/Migrations/*.sql">
       <LogicalName>%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
@@ -38,8 +38,19 @@
     <Csc Sources="@(Compile)" />
   </Target>
 
-  <Target Name="copyResources" AfterTargets="AfterBuild">
-    <Copy SourceFiles="@(EnvFile)" OverwriteReadOnlyFiles="true" DestinationFolder="$(TargetDir)" Condition="Exists('@(EnvFile)')" />
+  <Target Name="PublishLinux">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore" Properties="Configuration=Release;RuntimeIdentifier=linux-x64;SelfContained=false;PublishSingleFile=false;StaticWebAssetsEnabled=false" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Clean" Properties="Configuration=Release;RuntimeIdentifier=linux-x64;SelfContained=false;PublishSingleFile=false;StaticWebAssetsEnabled=false" />
+    <RemoveDir Directories="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish" />
+    <Delete Files="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/Demo-linux-x64.zip" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="Configuration=Release;RuntimeIdentifier=linux-x64;SelfContained=false;PublishSingleFile=false;StaticWebAssetsEnabled=false" />
+    <Delete Files="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish/Demo.staticwebassets.endpoints.json" />
+    <Delete Files="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish/appsettings.Development.json;$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish/appsettings.Test.json" />
+    <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish" DestinationFile="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/Demo-linux-x64.zip" Overwrite="true" />
+  </Target>
+
+  <Target Name="CleanAll">
+    <RemoveDir Directories="$(MSBuildProjectDirectory)/bin;$(MSBuildProjectDirectory)/obj;$(MSBuildProjectDirectory)/../Demo.Tests/bin;$(MSBuildProjectDirectory)/../Demo.Tests/obj" />
   </Target>
 
 </Project>

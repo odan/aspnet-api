@@ -146,12 +146,6 @@ To build and run the application in debug mode, run:
 dotnet run --project Demo/Demo.csproj
 ```
 
-or
-
-```
-dotnet watch run --project Demo/Demo.csproj
-```
-
 Running a release build:
 
 ```
@@ -172,15 +166,20 @@ dotnet build --configuration Release
 
 Cleaning the bin and obj directories:
 
-```
-dotnet clean
+```bash
+./clean.sh
 ```
 
 Publish:
 
+```bash
+./publish.sh
 ```
-dotnet publish
-```
+
+The script runs the `PublishLinux` target in `Demo/Demo.csproj`.
+
+The target publishes only `Demo`, excludes Development and Test settings,
+and creates `Demo/bin/Release/net10.0/linux-x64/Demo-linux-x64.zip`.
 
 ### Code style
 

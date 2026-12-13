@@ -2,7 +2,6 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path=".github/workflows/dotnet.yml" />
-    <File Path="Demo/.env" />
     <File Path="README.md" />
   </Folder>
   <Project Path="Demo/Demo.csproj" />
