@@ -27,21 +27,6 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
     loggerConfiguration
         .ReadFrom.Configuration(context.Configuration)
         .Enrich.FromLogContext();
-
-    var httpLogPath = context.Configuration["HttpLogging:FilePath"];
-    if (!string.IsNullOrWhiteSpace(httpLogPath))
-    {
-        loggerConfiguration.WriteTo.Logger(httpLogger => httpLogger
-            .Filter.ByIncludingOnly(logEvent =>
-                logEvent.Properties.TryGetValue("SourceContext", out var sourceContext) &&
-                sourceContext.ToString().Trim('"') ==
-                    "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware")
-            .WriteTo.File(
-                httpLogPath,
-                rollingInterval: RollingInterval.Day,
-                retainedFileCountLimit: context.HostingEnvironment.IsDevelopment() ? 30 : 14,
-                shared: true));
-    }
 });
 
 // Services
