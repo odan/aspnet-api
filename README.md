@@ -2,6 +2,66 @@
 
 A minimal ASP.NET Core API organized as vertical slices in a single project.
 
+## Features
+
+This project includes:
+
+- ASP.NET Core minimal API with OpenAPI and Swagger UI
+- API key authentication and BCrypt password hashing
+- PostgreSQL access with SqlKata and Npgsql
+- SQL migrations managed by DbUp
+- Reverse proxy support with forwarded headers
+- Request validation with FluentValidation
+- Structured logging with Serilog
+- Unit and integration tests with xUnit and Testcontainers
+
+## Requirements
+
+* [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+* PostgreSQL
+* Docker to run integration tests
+
+## Installation
+
+Clone the repository and enter the project directory:
+
+```
+git clone https://github.com/odan/aspnet-api.git --depth 1 {my-app-name}
+cd {my-app-name}
+```
+
+Replace `{my-app-name}` with the directory name you want to use.
+
+Create a new PostgreSQL database.
+
+```sql
+CREATE DATABASE my_api;
+```
+
+Modify the database name accordingly.
+
+Create a `.env` file in the `Demo` directory to override the local development connection string:
+
+```env
+ConnectionStrings__Default=Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=my_api
+
+API_KEY=secret
+```
+
+Modify the database and credentials accordingly.
+
+## Usage
+
+Run the API in development mode:
+
+```sh
+dotnet run --project Demo/Demo.csproj
+```
+
+The root endpoint and OpenAPI document are public. 
+
+Routes under `/api` require the configured API key. See [API documentation](docs/README.md) for endpoint and database details.
+
 ## Structure
 
 The runtime API is the `Demo` project. Use cases are organized as vertical slices under `Application`; technical adapters live under `Infrastructure`. `Program.cs` is the composition root for configuration, dependency injection, middleware, and routes.
@@ -42,66 +102,6 @@ Demo.Tests/
 └── Endpoints/                                 # HTTP endpoint / integration tests
 ```
 
-
-## Install
-
-### Requirements
-
-* [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-* PostgreSQL
-* Docker to run integration tests
-
-Clone the repository and enter the project directory:
-
-```
-git clone https://github.com/odan/aspnet-api.git --depth 1 {my-app-name}
-cd {my-app-name}
-```
-
-Replace `{my-app-name}` with the directory name you want to use.
-
-Create a new PostgreSQL database.
-
-```sql
-CREATE DATABASE my_api;
-```
-
-Modify the database name accordingly.
-
-Create a `.env` file in the `Demo` directory to override the local development connection string:
-
-```env
-ConnectionStrings__Default=Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=my_api
-```
-
-Modify the database and credentials accordingly.
-
-In production, set the environment variable `ConnectionStrings__Default` to the connection string. The double underscore maps to the configuration key `ConnectionStrings:Default`.
-
-The `/api` routes require an API key in the `X-API-Key` request header. Set `API_KEY` to one accepted key, or set `API_KEYS` to a semicolon-separated list of accepted keys. Configure these as environment variables in production; for local development, place the values in `Demo/.env`.
-
-## Usage
-
-Run the API in development mode:
-
-```sh
-dotnet run --project Demo/Demo.csproj
-```
-
-The root endpoint and OpenAPI document are public. Routes under `/api` require the configured API key. See [API documentation](docs/README.md) for endpoint and database details.
-
-## Reverse proxy headers
-
-When running behind HAProxy, forward the client address, original scheme, and public host to the application:
-
-```haproxy
-option forwardfor
-http-request set-header X-Forwarded-Proto https if { ssl_fc }
-http-request set-header X-Forwarded-Host %[req.hdr(Host)]
-```
-
-ASP.NET Core processes `X-Forwarded-For`, `X-Forwarded-Proto`, and `X-Forwarded-Host` before the rest of the middleware pipeline. It trusts loopback proxies by default, so HAProxy must connect from a loopback address. Forwarded headers from other proxy addresses are ignored unless the application is configured to trust them.
-
 ## OpenAPI and Swagger UI
 
 The generated OpenAPI document is JSON at `/openapi/v1.json`. Swagger UI is available at `/swagger` and reads that document. Operations that require the `ApiKey` policy document the `X-API-Key` header.
@@ -119,6 +119,18 @@ Add a new SQL file to `<Project>/Infrastructure/Migrations` with a UTC datetime 
 ```
 
 Then run the application. DbUp applies pending scripts automatically.
+
+## Reverse proxy headers
+
+When running behind HAProxy, forward the client address, original scheme, and public host to the application:
+
+```haproxy
+option forwardfor
+http-request set-header X-Forwarded-Proto https if { ssl_fc }
+http-request set-header X-Forwarded-Host %[req.hdr(Host)]
+```
+
+ASP.NET Core processes `X-Forwarded-For`, `X-Forwarded-Proto`, and `X-Forwarded-Host` before the rest of the middleware pipeline. It trusts loopback proxies by default, so HAProxy must connect from a loopback address. Forwarded headers from other proxy addresses are ignored unless the application is configured to trust them.
 
 ## Development
 

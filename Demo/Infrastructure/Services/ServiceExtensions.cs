@@ -106,7 +106,7 @@ public static class ServiceExtensions
                     Type = SecuritySchemeType.ApiKey,
                     In = ParameterLocation.Header,
                     Name = "X-API-Key",
-                    Description = "Enter the API key configured in the API_KEYS environment variable."
+                    Description = "Enter the API key configured in the API_KEY environment variable."
                 };
 
                 return Task.CompletedTask;

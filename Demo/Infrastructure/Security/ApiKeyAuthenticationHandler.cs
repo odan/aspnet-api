@@ -17,25 +17,18 @@ public sealed class ApiKeyAuthenticationHandler(
 {
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        var expectedKeys = configuration.GetSection("API_KEYS").Get<string[]>()
-            ?? configuration["API_KEYS"]?.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-            ?? (string.IsNullOrWhiteSpace(configuration["API_KEY"])
-                ? Array.Empty<string>()
-                : [configuration["API_KEY"]!]);
+        var expectedKey = configuration["API_KEY"];
 
-        if (expectedKeys.Length == 0 ||
+        if (string.IsNullOrWhiteSpace(expectedKey) ||
             !Request.Headers.TryGetValue("X-API-Key", out var suppliedValues))
         {
             return Task.FromResult(AuthenticateResult.NoResult());
         }
 
         var suppliedBytes = Encoding.UTF8.GetBytes(suppliedValues.ToString());
-        var isValid = expectedKeys.Any(expected =>
-        {
-            var expectedBytes = Encoding.UTF8.GetBytes(expected);
-            return expectedBytes.Length == suppliedBytes.Length &&
-                   CryptographicOperations.FixedTimeEquals(expectedBytes, suppliedBytes);
-        });
+        var expectedBytes = Encoding.UTF8.GetBytes(expectedKey);
+        var isValid = expectedBytes.Length == suppliedBytes.Length &&
+                      CryptographicOperations.FixedTimeEquals(expectedBytes, suppliedBytes);
 
         if (!isValid)
         {
