@@ -13,9 +13,9 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Time.Testing;
 
-using Serilog;
-using Serilog.Extensions.Logging;
-using Serilog.Sinks.InMemory;
+using NLog.Config;
+using NLog.Extensions.Logging;
+using NLog.Targets;
 
 using Testcontainers.PostgreSql;
 
@@ -29,7 +29,7 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
     private static readonly object DatabaseLock = new();
     private TestDatabase? _database;
 
-    public InMemorySink Logger { get; } = new();
+    public MemoryTarget Logger { get; } = new("test") { Layout = "${message:raw=true}" };
 
     public FakeTimeProvider Time { get; } = new();
 
@@ -89,12 +89,12 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
 
             services.AddSingleton<ILoggerFactory>(_ =>
             {
-                var logger = new LoggerConfiguration()
-                    .MinimumLevel.Information()
-                    .WriteTo.Sink(Logger)
-                    .CreateLogger();
-
-                return new SerilogLoggerFactory(logger, dispose: true);
+                var factory = new NLog.LogFactory();
+                var configuration = new LoggingConfiguration(factory);
+                configuration.AddRule(NLog.LogLevel.Info, NLog.LogLevel.Fatal, Logger);
+                factory.Configuration = configuration;
+                var provider = new NLogLoggerProvider(new NLogProviderOptions { ShutdownOnDispose = true }, factory);
+                return new NLogLoggerFactory(provider);
             });
         });
     }

@@ -12,7 +12,7 @@ using DotNetEnv.Configuration;
 
 using Microsoft.AspNetCore.Mvc;
 
-using Serilog;
+using NLog.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,12 +22,8 @@ if (builder.Environment.IsDevelopment())
     builder.Configuration.AddDotNetEnv(".env", LoadOptions.TraversePath());
 }
 
-builder.Host.UseSerilog((context, services, loggerConfiguration) =>
-{
-    loggerConfiguration
-        .ReadFrom.Configuration(context.Configuration)
-        .Enrich.FromLogContext();
-});
+builder.Logging.ClearProviders();
+builder.Host.UseNLog(new NLogAspNetCoreOptions { RemoveLoggerFactoryFilter = false });
 
 // Services
 builder.Services.AddInfrastructure();

@@ -12,7 +12,7 @@ This project includes:
 - SQL migrations managed by DbUp
 - Reverse proxy support with forwarded headers
 - Request validation with FluentValidation
-- Structured logging with Serilog
+- Structured logging with NLog
 - Unit and integration tests with xUnit and Testcontainers
 
 ## Requirements
@@ -219,3 +219,8 @@ For running and viewing test coverage in Visual Studio Code, install these recom
 
 - [.NET Core Test Explorer](https://marketplace.visualstudio.com/items?itemName=formulahendry.dotnet-test-explorer) discovers and runs the xUnit tests from the Testing view.
 - [Coverage Gutters](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) displays coverage from the LCOV report produced by the configured test arguments.
+
+## Documentation
+
+See [docs/](docs/)
+

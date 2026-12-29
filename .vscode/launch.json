@@ -18,7 +18,7 @@
       },
       "serverReadyAction": {
         "action": "openExternally",
-        "pattern": "Now listening on: (https?://\\S+)",
+        "pattern": "Now listening on: (https?://localhost:[0-9]+)",
         "uriFormat": "%s/swagger/index.html"
       },
       "console": "integratedTerminal",
