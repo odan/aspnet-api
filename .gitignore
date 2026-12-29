@@ -3,8 +3,6 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
-artifacts/
-
 # dotenv files
 .env
 
@@ -66,7 +64,6 @@ BenchmarkDotNet.Artifacts/
 project.lock.json
 project.fragment.lock.json
 artifacts/
-/artifact/
 
 # Tye
 .tye/
