@@ -82,10 +82,13 @@ public static class ServiceExtensions
         });
 
         services.AddRedaction();
+#pragma warning disable EXTEXP0013 // Opt in to the HTTP logging redaction API.
         services.AddHttpLoggingRedaction(options =>
         {
             options.RequestPathParameterRedactionMode = HttpRouteParameterRedactionMode.None;
         });
+#pragma warning restore EXTEXP0013
+
         services.AddHttpLogging(options =>
         {
             options.LoggingFields = HttpLoggingFields.All;

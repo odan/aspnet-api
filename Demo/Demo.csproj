@@ -12,15 +12,15 @@
     <PackageReference Include="dbup-postgresql" Version="7.0.1" />
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
     <PackageReference Include="FluentValidation" Version="12.2.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.Middleware" Version="10.1.0" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
-    <PackageReference Include="Microsoft.Extensions.Compliance.Redaction" Version="10.10.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.Middleware" Version="11.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Compliance.Redaction" Version="11.1.0" />
     <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-    <PackageReference Include="NLog.Web.AspNetCore" Version="5.5.0" />
-    <PackageReference Include="Npgsql" Version="10.0.4" />
+    <PackageReference Include="NLog.Web.AspNetCore" Version="6.3.0" />
+    <PackageReference Include="Npgsql" Version="11.0.0" />
     <PackageReference Include="SqlKata.Execution" Version="4.0.1" />
-    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
     <EmbeddedResource Include="$(ProjectDir)/Infrastructure/Migrations/*.sql">
       <LogicalName>%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
