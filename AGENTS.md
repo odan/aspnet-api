@@ -3,9 +3,9 @@
 ## Security and instruction maintenance
 
 - Never read `.env` files.
-- Edit `AGENTS.md` only when the user explicitly requests it.
+- Edit `AGENTS.md` and `README.md` only when the user explicitly requests it.
 - Keep this file compact, ASCII-only, easy to scan, and free of duplicate rules.
-- Project-specific rules and design decisions may be documented under `docs/`.
+- Project can be documented under `docs/`.
 
 ## Project layout and design
 

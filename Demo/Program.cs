@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using NLog.Web;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder([.. args, "--hostBuilder:reloadConfigOnChange=false"]);
 
 // Configuration
 if (builder.Environment.IsDevelopment())

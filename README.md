@@ -179,7 +179,7 @@ Publish:
 The script runs the `PublishLinux` target in `Demo/Demo.csproj`.
 
 The target publishes only `Demo`, excludes Development and Test settings,
-and creates `Demo/bin/Release/net10.0/linux-x64/Demo-linux-x64.zip`.
+and creates `artifacts/demo-linux-x64.zip`.
 
 ### Code style
 

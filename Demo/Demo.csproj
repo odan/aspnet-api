@@ -38,11 +38,11 @@
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore" Properties="Configuration=Release;RuntimeIdentifier=linux-x64;SelfContained=false;PublishSingleFile=false;StaticWebAssetsEnabled=false" />
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Clean" Properties="Configuration=Release;RuntimeIdentifier=linux-x64;SelfContained=false;PublishSingleFile=false;StaticWebAssetsEnabled=false" />
     <RemoveDir Directories="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish" />
-    <Delete Files="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/Demo-linux-x64.zip" />
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="Configuration=Release;RuntimeIdentifier=linux-x64;SelfContained=false;PublishSingleFile=false;StaticWebAssetsEnabled=false" />
     <Delete Files="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish/Demo.staticwebassets.endpoints.json" />
     <Delete Files="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish/appsettings.Development.json;$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish/appsettings.Test.json" />
-    <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish" DestinationFile="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/Demo-linux-x64.zip" Overwrite="true" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)/../artifacts" />
+    <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)/bin/Release/net10.0/linux-x64/publish" DestinationFile="$(MSBuildProjectDirectory)/../artifacts/demo-linux-x64.zip" Overwrite="true" />
   </Target>
 
   <Target Name="CleanAll">
