@@ -2,7 +2,7 @@
 
 ## Security and instruction maintenance
 
-- Never read `.env` files.
+- Never read, search, grep, or otherwise retrieve the contents of `.env` or any `.env.*` file except `.env.example` and `.env.sample`. This includes the Read tool, search tools, and shell commands such as `cat`, `rg`, and `grep`. Do not use an include or glob pattern that can match those files. If a search result contains one, ignore its contents and do not repeat them.
 - Edit `AGENTS.md` and `README.md` only when the user explicitly requests it.
 - Keep this file compact, ASCII-only, easy to scan, and free of duplicate rules.
 - Project can be documented under `docs/`.
