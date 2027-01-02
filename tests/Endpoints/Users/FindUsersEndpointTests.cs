@@ -17,7 +17,7 @@ public class FindUsersEndpointTests : IClassFixture<ApplicationFactory<Program>>
     [Fact]
     public async Task TestEmptyResult()
     {
-        _factory.ClearTables();
+        _factory.TruncateTables();
 
         var client = _factory.CreateApiClient();
 
@@ -31,7 +31,7 @@ public class FindUsersEndpointTests : IClassFixture<ApplicationFactory<Program>>
     [Fact]
     public async Task TestFindUsers()
     {
-        _factory.ClearTables();
+        _factory.TruncateTables();
 
         _factory.Time.SetUtcNow(new DateTimeOffset(2023, 1, 1, 0, 0, 0, TimeSpan.Zero));
 

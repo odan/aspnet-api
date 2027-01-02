@@ -100,6 +100,7 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
             }
 
             _postgres = new PostgreSqlBuilder("postgres:18-alpine")
+                .WithTmpfsMount("/var/lib/postgresql")
                 .WithDatabase("demo_test")
                 .WithUsername("postgres")
                 .WithPassword("postgres")

@@ -1,4 +1,5 @@
 using Demo.Infrastructure.Persistence;
+using Demo.Infrastructure.Table;
 
 using Microsoft.Extensions.DependencyInjection;
 
@@ -21,7 +22,7 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
         using var cancellationTokenSource = new CancellationTokenSource();
         var cancellationToken = cancellationTokenSource.Token;
 
-        _factory.ClearTables();
+        _factory.TruncateTables(new UsersTable());
 
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<QueryFactory>();
