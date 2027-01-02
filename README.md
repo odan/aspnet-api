@@ -1,6 +1,6 @@
 # aspnet-api
 
-A minimal ASP.NET Core API organized as vertical slices in a single project.
+A minimal ASP.NET Core API organized into vertical slices.
 
 ## Features
 
@@ -40,7 +40,7 @@ CREATE DATABASE my_api;
 
 Modify the database name accordingly.
 
-Create a `.env` file in the `Demo` directory to override the local development connection string:
+Create `src/.env` with the development connection string and API key:
 
 ```env
 ConnectionStrings__Default=Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=my_api
@@ -55,19 +55,23 @@ Modify the database and credentials accordingly.
 Run the API in development mode:
 
 ```sh
-dotnet run --project Demo/Demo.csproj
+dotnet run --project src/Demo.csproj
 ```
 
-The root endpoint and OpenAPI document are public. 
+The default HTTP profile serves the API at `http://localhost:5198`. The root endpoint and OpenAPI document are public.
+Routes under `/api` require the configured `X-API-Key` header.
 
-Routes under `/api` require the configured API key. See [API documentation](docs/README.md) for endpoint and database details.
+```sh
+curl -H "X-API-Key: secret" http://localhost:5198/api/users
+```
 
 ## Structure
 
 The runtime API is the `Demo` project. Use cases are organized as vertical slices under `Application`; technical adapters live under `Infrastructure`. `Program.cs` is the composition root for configuration, dependency injection, middleware, and routes.
 
 ```
-Demo/
+src/
+├── Demo.csproj
 ├── Program.cs                                 # Composition root
 ├── Application/                               # Use cases (vertical slices)
 │   ├── Home/
@@ -78,7 +82,7 @@ Demo/
 │   │   └── ErrorExceptionHandler.cs           # 500 Problem Details
 │   ├── Table/
 │   │   ├── Table.cs                           # Typed SqlKata table names/aliases
-│   │   └── UsersTable.cs                      # Table table/column definitions
+│   │   └── UsersTable.cs                      # User table and column definitions
 │   ├── Persistence/
 │   │   ├── DatabaseMigrator.cs                # DbUp / Migrations on startup
 │   │   ├── ITransactionFactory.cs
@@ -98,8 +102,12 @@ Demo/
 ├── appsettings.Test.json
 └── appsettings.Production.json
 
-Demo.Tests/
-└── Endpoints/                                 # HTTP endpoint / integration tests
+tests/
+├── Demo.Tests.csproj
+├── ApplicationFactory.cs                      # Test host and PostgreSQL container
+├── TestDatabaseExtensions.cs                  # Table resets
+├── Endpoints/                                 # HTTP integration tests
+└── Infrastructure/                            # Transaction tests
 ```
 
 ## OpenAPI and Swagger UI
@@ -108,11 +116,11 @@ The generated OpenAPI document is JSON at `/openapi/v1.json`. Swagger UI is avai
 
 ## Migrations
 
-Migrations are plain SQL files in `Demo/Infrastructure/Migrations` and are executed with DbUp on startup. `Infrastructure/Schema/schema.sql` is the canonical current schema.
+Migrations are plain SQL files in `src/Infrastructure/Migrations` and are executed with DbUp on startup. `src/Infrastructure/Schema/schema.sql` is the canonical current schema.
 
 ### Add migration
 
-Add a new SQL file to `<Project>/Infrastructure/Migrations` with a UTC datetime prefix in `yyyyMMddHHmmss` format, followed by an underscore and descriptive name. For example:
+Add a new SQL file to `src/Infrastructure/Migrations` with a UTC datetime prefix in `yyyyMMddHHmmss` format, followed by an underscore and descriptive name. For example:
 
 ```
 20261201143000_AddExampleColumn.sql
@@ -143,13 +151,13 @@ Infrastructure and application services are registered through `AddInfrastructur
 To build and run the application in debug mode, run:
 
 ```
-dotnet run --project Demo/Demo.csproj
+dotnet run --project src/Demo.csproj
 ```
 
 Running a release build:
 
 ```
-dotnet run --project Demo/Demo.csproj --configuration Release
+dotnet run --project src/Demo.csproj --configuration Release
 ```
 
 Build a project and its dependencies:
@@ -176,7 +184,7 @@ Publish:
 ./publish.sh
 ```
 
-The script runs the `PublishLinux` target in `Demo/Demo.csproj`.
+The script runs the `PublishLinux` target in `src/Demo.csproj`.
 
 The target publishes only `Demo`, excludes Development and Test settings,
 and creates `artifacts/demo-linux-x64.zip`.
