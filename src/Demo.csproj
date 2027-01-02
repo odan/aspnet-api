@@ -46,7 +46,7 @@
   </Target>
 
   <Target Name="CleanAll">
-    <RemoveDir Directories="$(MSBuildProjectDirectory)/bin;$(MSBuildProjectDirectory)/obj;$(MSBuildProjectDirectory)/../Demo.Tests/bin;$(MSBuildProjectDirectory)/../Demo.Tests/obj" />
+    <RemoveDir Directories="$(MSBuildProjectDirectory)/bin;$(MSBuildProjectDirectory)/obj;$(MSBuildProjectDirectory)/../tests/bin;$(MSBuildProjectDirectory)/../tests/obj" />
   </Target>
 
 </Project>

@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Demo\Demo.csproj" />
+    <ProjectReference Include="..\src\Demo.csproj" />
   </ItemGroup>
 
   <ItemGroup>

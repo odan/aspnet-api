@@ -4,6 +4,6 @@
     <File Path=".github/workflows/dotnet.yml" />
     <File Path="README.md" />
   </Folder>
-  <Project Path="Demo/Demo.csproj" />
-  <Project Path="Demo.Tests/Demo.Tests.csproj" />
+  <Project Path="src/Demo.csproj" />
+  <Project Path="tests/Demo.Tests.csproj" />
 </Solution>

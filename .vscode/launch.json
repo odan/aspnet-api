@@ -8,11 +8,11 @@
       "preLaunchTask": "build",
       "program": "dotnet",
       "args": [
-        "${workspaceFolder}/Demo/bin/Debug/net10.0/Demo.dll",
+        "${workspaceFolder}/src/bin/Debug/net10.0/Demo.dll",
         "--urls",
         "http://localhost:5198"
       ],
-      "cwd": "${workspaceFolder}/Demo",
+      "cwd": "${workspaceFolder}/src",
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },

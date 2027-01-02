@@ -7,7 +7,7 @@
       "type": "process",
       "args": [
         "build",
-        "${workspaceFolder}/Demo/Demo.csproj"
+        "${workspaceFolder}/src/Demo.csproj"
       ],
       "problemMatcher": "$msCompile"
     }

@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-dotnet msbuild "Demo/Demo.csproj" -t:CleanAll
+dotnet msbuild "src/Demo.csproj" -t:CleanAll
