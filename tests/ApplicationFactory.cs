@@ -27,19 +27,10 @@ public class ApplicationFactory<TProgram> : WebApplicationFactory<TProgram> wher
 
     private static PostgreSqlContainer? _postgres;
     private static readonly object DatabaseLock = new();
-    private TestDatabase? _database;
 
     public MemoryTarget Logger { get; } = new("test") { Layout = "${message:raw=true}" };
 
     public FakeTimeProvider Time { get; } = new();
-
-    public TestDatabase Database
-    {
-        get
-        {
-            return _database ??= new TestDatabase((WebApplicationFactory<Program>)(object)this);
-        }
-    }
 
     public HttpClient CreateApiClient()
     {

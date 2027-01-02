@@ -1,22 +1,15 @@
+namespace Demo.Tests;
+
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 
 using SqlKata.Execution;
 
-namespace Demo.Tests;
-
-public sealed class TestDatabase
+public static class TestDatabaseExtensions
 {
-    private readonly WebApplicationFactory<Program> _factory;
-
-    public TestDatabase(WebApplicationFactory<Program> factory)
+    public static void ClearTables(this WebApplicationFactory<Program> factory)
     {
-        _factory = factory;
-    }
-
-    public void ClearTables()
-    {
-        using var scope = _factory.Services.CreateScope();
+        using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<QueryFactory>();
 
         var tableNames = db.Query("information_schema.tables")
@@ -32,5 +25,4 @@ public sealed class TestDatabase
             db.Statement($"TRUNCATE TABLE {db.Compiler.Wrap(tableName)} RESTART IDENTITY CASCADE");
         }
     }
-
 }

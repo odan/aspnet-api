@@ -20,7 +20,7 @@ public class GetUserEndpointTests : IClassFixture<ApplicationFactory<Program>>
     [Fact]
     public async Task TestReadUser()
     {
-        _factory.Database.ClearTables();
+        _factory.ClearTables();
 
         InsertUser("max", "max@example.com");
 

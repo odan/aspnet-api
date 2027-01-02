@@ -20,7 +20,7 @@ public class UpdateUserEndpointTests : IClassFixture<ApplicationFactory<Program>
     [Fact]
     public async Task TestUpdateUser()
     {
-        _factory.Database.ClearTables();
+        _factory.ClearTables();
         InsertUser();
 
         var request = new UpdateUserRequest

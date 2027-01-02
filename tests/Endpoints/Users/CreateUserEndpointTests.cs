@@ -18,7 +18,7 @@ public class CreateUserEndpointTests : IClassFixture<ApplicationFactory<Program>
     [Fact]
     public async Task TestCreateUser()
     {
-        _factory.Database.ClearTables();
+        _factory.ClearTables();
 
         _factory.Time.SetUtcNow(new DateTimeOffset(2023, 12, 31, 0, 0, 0, TimeSpan.Zero));
 
@@ -50,7 +50,7 @@ public class CreateUserEndpointTests : IClassFixture<ApplicationFactory<Program>
     [Fact]
     public async Task TestCreateUserValidation()
     {
-        _factory.Database.ClearTables();
+        _factory.ClearTables();
         _factory.Time.SetUtcNow(new DateTimeOffset(2023, 12, 31, 0, 0, 0, TimeSpan.Zero));
 
         var client = _factory.CreateApiClient();

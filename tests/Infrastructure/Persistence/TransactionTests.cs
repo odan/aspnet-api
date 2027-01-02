@@ -21,7 +21,7 @@ public sealed class TransactionTests : IClassFixture<ApplicationFactory<Program>
         using var cancellationTokenSource = new CancellationTokenSource();
         var cancellationToken = cancellationTokenSource.Token;
 
-        _factory.Database.ClearTables();
+        _factory.ClearTables();
 
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<QueryFactory>();
